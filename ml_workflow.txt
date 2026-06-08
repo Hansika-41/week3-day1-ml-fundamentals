@@ -1,0 +1,30 @@
+
+PART 3 — MACHINE LEARNING WORKFLOW DOCUMENTATION
+
+
+1. Data Collection:
+Data Collection is the primary step in AI/ML. In this phase, we identify, gather, and aggregate raw data from various relevant sources, such as public repositories like GitHub, datasets on Kaggle, or web scraping and APIs. While loading a file into our code with Pandas is how we access it, true collection focuses on securing high-quality, representative data that matches the problem we want to solve.
+
+2. Data Cleaning:
+Data Cleaning is a dominant step in the AI/ML workflow where we prepare raw data for our model. In this phase, we identify and handle anomalies like null values, missing fields, and duplicate rows so they don't confuse our algorithm. We can remove completely duplicated rows using the drop_duplicates() function, and address missing values using the dropna() function or statistical imputation. Specifically, we can use Mean Imputation (replacing blanks with the column average), Median Imputation (using the middle value to avoid outlier bias), or Mode Imputation(using the most frequent value), choosing the best method based on that specific column's data distribution.
+
+3. Feature Selection:
+Feature Selection is basically picking the most important columns from our dataset to use for training the model. Instead of throwing every single piece of data at our algorithm, we only select the inputs that actually matter and have a real impact on the final result. For example, in this assignment, we chose 'Study_Hours', 'Attendance', and 'Assignments' because they directly affect a student's final marks. Leaving out useless or extra columns keeps our model simple, helps it train faster, and stops it from overcomplicating things, which prevents a big problem called overfitting (which is when a model memorizes the training data perfectly instead of learning the pattern, making it fail on new data).
+
+4. Train-Test Split:
+Train-Test Split is the process where we divide our single dataset into two separate groups: Training data and Testing data. In most real-world projects, we split the data using an 80/20 or 70/30 ratio. For example, an 80/20 split means the model uses 80% of the data to look for patterns and learn, while the remaining 20% is locked away to test the model later. Depending on how the model performs on these two splits, we usually see three scenarios:
+- Model Underfit: The model is too simple and performs poorly on both the training data and the testing data.
+- Model Overfit: The model memorizes the training data perfectly but completely fails to make accurate predictions on the hidden testing data.
+- Model Good Fit (Perfect Fit): The model splits the difference successfully, learning the true underlying patterns so it performs well on both the training and testing sets.
+
+5. Model Training:
+Model Training is the core phase where our chosen machine learning algorithm actually does its learning. During this step, we feed our Training Features (X_train) and Training Labels (y_train) into the model so it can hunt for hidden mathematical patterns and connections. For Linear Regression, the model continuously tweaks its internal weights (the slopes) and its starting point (the intercept) to draw a line of best fit through our student data points. Essentially, this is the phase where the algorithm functions like a student practicing with old exam questions until it figures out the relationship between study inputs and final marks.
+
+6. Testing:
+Testing is the phase where we give our trained model a final exam to see how well it actually works on new data. In this step, we take our hidden testing features (X_test) and pass them through our model to generate predictions. The model is forced to guess the final marks purely based on the rules it learned during the training phase, without getting a sneak peek at the actual correct answers (y_test). This step is incredibly important because it simulates exactly how our model will perform in the real world when it is given completely fresh, unseen student data.
+
+7. Evaluation:
+Evaluation is where we grade our model's performance to see how smart it actually is. We do this by comparing its predictions against the actual correct marks using scorecards like MAE and R². This gives us a clear number that tells us if our model is making accurate guesses or if it still needs more work.
+
+8. Prediction:
+Prediction is the final step where we actually use our tested and approved model to do real work in the real world. Instead of working with old training data, we feed entirely new, incoming student data into the model to forecast their final marks. This allows teachers or students to instantly calculate future exam scores based purely on their current habits.
